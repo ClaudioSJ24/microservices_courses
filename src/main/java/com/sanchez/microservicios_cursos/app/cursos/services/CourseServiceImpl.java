@@ -1,0 +1,86 @@
+package com.sanchez.microservicios_cursos.app.cursos.services;
+
+import com.sanchez.microservicios_cursos.app.cursos.exceptions.NotFoundException;
+import com.sanchez.microservicios_cursos.app.cursos.models.MappersCourse;
+import com.sanchez.microservicios_cursos.app.cursos.models.dto.CourseRequest;
+import com.sanchez.microservicios_cursos.app.cursos.models.dto.CourseResponse;
+import com.sanchez.microservicios_cursos.app.cursos.models.entity.Course;
+import com.sanchez.microservicios_cursos.app.cursos.repositories.CourseRepository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Service
+public class CourseServiceImpl implements CourseService {
+
+    private final CourseRepository courseRepository;
+
+    public CourseServiceImpl(CourseRepository courseRepository) {
+        this.courseRepository = courseRepository;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CourseResponse> findAll(Pageable pageable) {
+        return courseRepository.findAll(pageable)
+                .map(MappersCourse::toResponse);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CourseResponse findById(Long id) {
+
+        return courseRepository.findById(id)
+                .map(MappersCourse::toResponse)
+                .orElseThrow(() -> noFoundId(id));
+    }
+
+
+
+    @Override
+    @Transactional
+    public List<CourseResponse> createAll(List<CourseRequest> requests) {
+
+        List<Course> entities = requests.stream()
+                .map(MappersCourse::toEntity)
+                .toList();
+
+        return courseRepository.saveAll(entities).stream()
+                .map(MappersCourse::toResponse)
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public CourseResponse update(Long id, CourseRequest request) {
+
+        Course courseUpdate = courseRepository.findById(id)
+                .orElseThrow(() -> noFoundId(id));
+
+        courseUpdate.setName(request.name());
+
+
+        return MappersCourse.toResponse(courseUpdate);
+       // return MappersCourse.toResponse(courseRepository.save(courseUpdate));
+
+    }
+
+    @Override
+    @Transactional
+    public void deleteById(Long id) {
+
+        if (!courseRepository.existsById(id)){
+            throw noFoundId(id);
+        }
+        courseRepository.deleteById(id);
+
+    }
+
+    private NotFoundException noFoundId(Long id) {
+        return new NotFoundException("Student with " + id + " no found");
+    }
+}
