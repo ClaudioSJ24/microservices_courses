@@ -1,5 +1,6 @@
 package com.sanchez.microservicios_cursos.app.cursos.controllers;
 
+import com.sanchez.microservicio_commons.app.commons.models.entity.Exam;
 import com.sanchez.microservicio_commons.app.commons.models.entity.Student;
 import com.sanchez.microservicios_cursos.app.cursos.models.dto.CourseRequest;
 import com.sanchez.microservicios_cursos.app.cursos.models.dto.CourseResponse;
@@ -59,7 +60,7 @@ public class CourseController {
         return courseService.update(id, request);
     }
     @PutMapping("/{id}/assign-students")
-    public CourseResponse assignStudent(@PathVariable Long id, @Valid @RequestBody List<Student> requests){
+    public CourseResponse assignStudents(@PathVariable Long id, @Valid @RequestBody List<Student> requests){
 
         return courseService.assignStudent(id, requests);
     }
@@ -68,6 +69,18 @@ public class CourseController {
     public CourseResponse deleteStudent(@PathVariable Long id, @Valid @RequestBody Student request){
 
         return courseService.deleteStudent(id, request);
+    }
+
+    @PutMapping("/{id}/assign-exams")
+    public CourseResponse assignExams(@PathVariable Long id, @Valid @RequestBody List<Exam> requests){
+
+        return courseService.assignExam(id, requests);
+    }
+
+    @PutMapping("/{id}/delete-exam")
+    public CourseResponse deleteExam(@PathVariable Long id, @Valid @RequestBody Exam request){
+
+        return courseService.deleteExam(id, request);
     }
 
     @DeleteMapping("/{id}")

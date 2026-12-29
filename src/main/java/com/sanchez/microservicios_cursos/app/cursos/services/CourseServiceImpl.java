@@ -1,5 +1,6 @@
 package com.sanchez.microservicios_cursos.app.cursos.services;
 
+import com.sanchez.microservicio_commons.app.commons.models.entity.Exam;
 import com.sanchez.microservicio_commons.app.commons.models.entity.Student;
 import com.sanchez.microservicios_cursos.app.cursos.exceptions.NotFoundException;
 import com.sanchez.microservicios_cursos.app.cursos.models.mappers.MappersCourse;
@@ -89,6 +90,28 @@ public class CourseServiceImpl implements CourseService {
 
         courseDeleteStudent.deleteStudent(student);
         return MappersCourse.toResponse(courseDeleteStudent);
+    }
+
+    @Override
+    @Transactional
+    public CourseResponse assignExam(Long id, List<Exam> exams) {
+
+        Course courseAssignExam = courseRepository.findById(id)
+                .orElseThrow(() -> noFoundId(id));
+
+        exams.forEach(courseAssignExam::addExam);
+        return MappersCourse.toResponse(courseAssignExam);
+    }
+
+    @Override
+    @Transactional
+    public CourseResponse deleteExam(Long id, Exam exam) {
+
+        Course courseDeleteExam = courseRepository.findById(id)
+                .orElseThrow(() -> noFoundId(id));
+
+        courseDeleteExam.removeExam(exam);
+        return MappersCourse.toResponse(courseDeleteExam);
     }
 
     @Override

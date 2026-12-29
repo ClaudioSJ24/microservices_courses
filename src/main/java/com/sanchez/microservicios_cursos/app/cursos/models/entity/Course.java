@@ -1,5 +1,6 @@
 package com.sanchez.microservicios_cursos.app.cursos.models.entity;
 
+import com.sanchez.microservicio_commons.app.commons.models.entity.Exam;
 import com.sanchez.microservicio_commons.app.commons.models.entity.Student;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -21,6 +22,8 @@ public class Course {
     private String name;
     @OneToMany(fetch = FetchType.LAZY)
     private List<Student> students;
+    @ManyToMany(fetch = FetchType.LAZY)
+    private List<Exam> exams;
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -39,7 +42,10 @@ public class Course {
     }
 
     public Course() {
+
         this.students = new ArrayList<>();
+        this.exams = new ArrayList<>();
+
     }
 
     public Course(String name) {
@@ -86,11 +92,26 @@ public class Course {
         this.students = students;
     }
 
+    public List<Exam> getExams() {
+        return exams;
+    }
+
+    public void setExams(List<Exam> exams) {
+        this.exams = exams;
+    }
+
     public void addStudent(Student student) {
         this.students.add(student);
     }
 
     public void deleteStudent(Student student) {
         this.students.remove(student);
+    }
+
+    public void addExam(Exam exam){
+        this.exams.add(exam);
+    }
+    public void removeExam(Exam exam){
+        this.exams.remove(exam);
     }
 }

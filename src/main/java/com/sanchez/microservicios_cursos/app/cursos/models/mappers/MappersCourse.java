@@ -12,6 +12,7 @@ public final class MappersCourse {
                 course.getId(),
                 course.getName(),
                 course.getStudents(),
+                course.getExams(),
                 course.getCreatedAt(),
                 course.getUpdatedAt()
         );
