@@ -11,6 +11,8 @@ public final class MappersCourse {
         return new CourseResponse(
                 course.getId(),
                 course.getName(),
+                course.getStudents(),
+                course.getExams(),
                 course.getCreatedAt(),
                 course.getUpdatedAt()
         );

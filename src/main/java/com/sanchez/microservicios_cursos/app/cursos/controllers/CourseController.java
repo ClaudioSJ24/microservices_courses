@@ -1,5 +1,7 @@
 package com.sanchez.microservicios_cursos.app.cursos.controllers;
 
+import com.sanchez.microservicio_commons.app.commons.models.entity.Exam;
+import com.sanchez.microservicio_commons.app.commons.models.entity.Student;
 import com.sanchez.microservicios_cursos.app.cursos.models.dto.CourseRequest;
 import com.sanchez.microservicios_cursos.app.cursos.models.dto.CourseResponse;
 import com.sanchez.microservicios_cursos.app.cursos.services.CourseService;
@@ -17,7 +19,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/courses")
+
 public class CourseController {
 
     private final CourseService courseService;
@@ -56,6 +58,29 @@ public class CourseController {
     public CourseResponse updateCourse(@PathVariable Long id, @Valid @RequestBody CourseRequest request){
 
         return courseService.update(id, request);
+    }
+    @PutMapping("/{id}/assign-students")
+    public CourseResponse assignStudents(@PathVariable Long id, @Valid @RequestBody List<Student> requests){
+
+        return courseService.assignStudent(id, requests);
+    }
+
+    @PutMapping("/{id}/delete-student")
+    public CourseResponse deleteStudent(@PathVariable Long id, @Valid @RequestBody Student request){
+
+        return courseService.deleteStudent(id, request);
+    }
+
+    @PutMapping("/{id}/assign-exams")
+    public CourseResponse assignExams(@PathVariable Long id, @Valid @RequestBody List<Exam> requests){
+
+        return courseService.assignExam(id, requests);
+    }
+
+    @PutMapping("/{id}/delete-exam")
+    public CourseResponse deleteExam(@PathVariable Long id, @Valid @RequestBody Exam request){
+
+        return courseService.deleteExam(id, request);
     }
 
     @DeleteMapping("/{id}")
